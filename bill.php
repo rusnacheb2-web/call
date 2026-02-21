@@ -188,60 +188,20 @@
 
     <div class="row g-4" id="emergencyGrid">
         <?php
-        $emergencies = [
-            [
-                "type" => "191", 
-                "title" => "เหตุด่วน - ตำรวจ",
-                "location" => "ซอยสุขุมวิท 22, กทม.", 
-                "reporter" => "คุณสมชาย ใจดี", 
-                "phone" => "081-234-5678",
-                "status" => "pending",
-                "status_text" => "รอดำเนินการ",
-                "time" => "10:30"
-            ],
-            [
-                "type" => "199", 
-                "title" => "ไฟไหม้",
-                "location" => "อาคาร A, นิคมอุตสาหกรรม", 
-                "reporter" => "คุณมาลี มีสุข", 
-                "phone" => "089-876-5432",
-                "status" => "dispatched",
-                "status_text" => "กำลังไปที่เกิดเหตุ",
-                "time" => "10:15"
-            ],
-            [
-                "type" => "1669", 
-                "title" => "เจ็บป่วยฉุกเฉิน",
-                "location" => "หมู่บ้านเสรี, หลังที่ 5", 
-                "reporter" => "คุณวิทยา รักไทย", 
-                "phone" => "082-345-6789",
-                "status" => "resolved",
-                "status_text" => "ช่วยเหลือแล้ว",
-                "time" => "09:45"
-            ],
-            [
-                "type" => "1784", 
-                "title" => "สาธารณภัย",
-                "location" => "ถนนสายไหม, เขตสายไหม", 
-                "reporter" => "คุณสุดา พาเพลิน", 
-                "phone" => "086-123-4567",
-                "status" => "pending",
-                "status_text" => "รอดำเนินการ",
-                "time" => "09:30"
-            ],
-            [
-                "type" => "191", 
-                "title" => "อุบัติเหตุรถชน",
-                "location" => "แยกราชประสงค์", 
-                "reporter" => "พลเมืองดี", 
-                "phone" => "090-999-8888",
-                "status" => "dispatched",
-                "status_text" => "เจ้าหน้าที่ถึงแล้ว",
-                "time" => "09:00"
-            ]
-        ];
 
-        foreach($emergencies as $e) {
+        $servername = "localhost";
+        $username = "root";
+        $password = "";
+        $dbname = "call";
+
+        $conn = mysqli_connect($servername, $username, $password, $dbname);
+        if (!$conn) {
+            die("เชื่อมต่อฐานข้อมูลล้มเหลว");
+        }
+        $sql = "SELECT * FROM report ORDER BY id  DESC";//ดึงจากตาราง
+        $result = $conn->query($sql);
+
+        foreach($result as $e) {
             $icon = 'bi-exclamation-triangle-fill';
             if($e['type'] == '191') $icon = 'bi-shield-fill-exclamation';
             if($e['type'] == '199') $icon = 'bi-fire';
@@ -251,16 +211,15 @@
             echo '  <div class="dashboard-card">';
             echo '      <i class="bi '.$icon.' card-icon-bg"></i>';
             echo '      <div class="d-flex justify-content-between align-items-start">';
-            echo '          <span class="status-badge status-'.$e['status'].'">'.$e['status_text'].'</span>';
-            echo '          <span class="text-muted small"><i class="bi bi-clock"></i> '.$e['time'].'</span>';
+            echo '          <span class="status-badge status-'.$e['id_card_informant'].'">'.$e['id_card_informant'].'</span>';
             echo '      </div>';
             echo '      <div class="mt-2">';
             echo '          <div class="emergency-number">'.$e['type'].'</div>';
-            echo '          <div class="emergency-title">'.$e['title'].'</div>';
+            echo '          <div class="emergency-title">'.$e['location'].'</div>';
             echo '      </div>';
             echo '      <div class="mb-4">';
             echo '          <div class="info-row"><i class="bi bi-geo-alt-fill"></i> <span>'.$e['location'].'</span></div>';
-            echo '          <div class="info-row"><i class="bi bi-person-circle"></i> <span>'.$e['reporter'].'</span></div>';
+            echo '          <div class="info-row"><i class="bi bi-person-circle"></i> <span>'.$e['name_informant'].'</span></div>';
             echo '          <div class="info-row"><i class="bi bi-telephone-fill"></i> <span>'.$e['phone'].'</span></div>';
             echo '      </div>';
             echo '      <a href="tel:'.$e['phone'].'" class="btn-call">';
